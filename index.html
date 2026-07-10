@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="splashScreen" class="splash-screen">
+  <img src="splash.png" alt="Splash Screen">
+</section>
+
+<section id="loginPage" class="login-page">
+
+  <div class="login-box">
+
+    <div class="login-card">
+      <div class="icon">🎓</div>
+
+      <h1>Student Login</h1>
+
+      <p>Access your academic details and records</p>
+
+      <input type="text" id="studentUser" placeholder="Enter Student Username">
+      <input type="password" id="studentPass" placeholder="Enter Student Password">
+
+      <button onclick="studentLogin()">Login as Student</button>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="login-card">
+      <div class="icon">👨‍🏫</div>
+
+      <h1>Teacher Login</h1>
+
+      <p>Manage students, marks and reports</p>
+
+      <input type="text" id="teacherUser" placeholder="Enter Teacher Username">
+      <input type="password" id="teacherPass" placeholder="Enter Teacher Password">
+
+      <button onclick="teacherLogin()">Login as Teacher</button>
+    </div>
+
+  </div>
+
+  <p id="errorMsg">Invalid Username or Password!</p>
+
+</section>
+
+<section id="teacherDashboard" class="dashboard hidden">
+
+  <div class="sidebar">
+    <h3>Teacher Panel</h3>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="main">
+
+    <h2>Teacher Dashboard</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <p>Total Students</p>
+        <h1 id="totalStudents">0</h1>
+      </div>
+
+      <div class="card">
+        <p>Average Marks</p>
+        <h1 id="avgMarks">0</h1>
+      </div>
+
+    </div>
+
+    <div class="box">
+      <h3>Add Student</h3>
+
+      <input id="roll" type="text" placeholder="Roll Number">
+      <input id="name" type="text" placeholder="Student Name">
+      <input id="course" type="text" placeholder="Course">
+      <input id="marks" type="number" placeholder="Marks">
+
+      <button onclick="addStudent()">Add Student</button>
+    </div>
+
+    <div class="box">
+      <h3>Student Records</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Roll</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Marks</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="studentTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="studentDashboard" class="dashboard hidden">
+
+  <div class="sidebar">
+    <h3>Student Panel</h3>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="main">
+
+    <h2>Student Dashboard</h2>
+
+    <div class="box">
+      <h3>Search Student Details</h3>
+
+      <input id="searchRoll" type="text" placeholder="Enter Roll Number">
+
+      <button onclick="searchStudent()">Search</button>
+    </div>
+
+    <div class="box details">
+      <h3>Student Details</h3>
+
+      <p><b>Roll Number:</b> <span id="dRoll">---</span></p>
+      <p><b>Name:</b> <span id="dName">---</span></p>
+      <p><b>Course:</b> <span id="dCourse">---</span></p>
+      <p><b>Marks:</b> <span id="dMarks">---</span></p>
+    </div>
+
+  </div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
